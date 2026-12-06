@@ -520,15 +520,43 @@ class InvoiceProcessor:
         invoice.tax_inclusive = payload.tax_inclusive
         invoice.apply_round_off = payload.apply_round_off
 
+        requested_invoice_number = (payload.invoice_number or "").strip()
+
         if regenerate_number:
-            invoice.invoice_number = generate_next_number(
-                self.db,
-                invoice.voucher_type,
-                financial_year_id,
-                payload.invoice_date,
-                active_financial_year_id,
-                company_id=company_id,
+            if requested_invoice_number:
+                invoice.invoice_number = requested_invoice_number
+            else:
+                invoice.invoice_number = generate_next_number(
+                    self.db,
+                    invoice.voucher_type,
+                    financial_year_id,
+                    payload.invoice_date,
+                    active_financial_year_id,
+                    company_id=company_id,
+                )
+        elif payload.invoice_number is not None:
+            if not requested_invoice_number:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Invoice number cannot be empty.",
+                )
+            invoice.invoice_number = requested_invoice_number
+
+        if invoice.invoice_number:
+            duplicate_invoice = (
+                self.db.query(Invoice)
+                .filter(
+                    Invoice.company_id == company_id,
+                    Invoice.invoice_number == invoice.invoice_number,
+                    Invoice.id != invoice.id,
+                )
+                .first()
             )
+            if duplicate_invoice:
+                raise HTTPException(
+                    status_code=400,
+                    detail="This invoice number already exists.",
+                )
 
         # Validate items and check inventory availability
         validated = self.validate_items(
