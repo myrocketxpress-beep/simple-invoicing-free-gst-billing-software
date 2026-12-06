@@ -73,6 +73,7 @@ class InvoiceCreate(BaseModel):
     invoice_date: Optional[date] = None
     due_date: Optional[date] = None
     supplier_invoice_number: str | None = None
+    invoice_number: str | None = None
     reference_notes: str | None = None
     tax_inclusive: bool = False
     apply_round_off: bool = False
