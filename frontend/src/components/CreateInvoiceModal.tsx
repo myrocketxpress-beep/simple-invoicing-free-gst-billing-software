@@ -60,6 +60,7 @@ export default function CreateInvoiceModal({
   const [voucherType, setVoucherType] = useState<'sales' | 'purchase'>(preselectedVoucherType || 'sales');
   const [taxInclusive, setTaxInclusive] = useState(false);
   const [invoiceDate, setInvoiceDate] = useState(toIsoDate(new Date()));
+  const [invoiceNumber, setInvoiceNumber] = useState('');
   const [dueDateMode, setDueDateMode] = useState<DueDateMode>('none');
   const [dueDate, setDueDate] = useState('');
   const [dueDateDays, setDueDateDays] = useState('');
@@ -286,6 +287,17 @@ export default function CreateInvoiceModal({
                   />
                 ) : null}
 
+                                <div className="field">
+                  <label htmlFor="modal-inv-number">Invoice Number</label>
+                  <input
+                    id="modal-inv-number"
+                    className="input"
+                    type="text"
+                    value={invoiceNumber}
+                    onChange={(e) => setInvoiceNumber(e.target.value)}
+                    placeholder="Enter invoice number"
+                  />
+                </div>
                 <div className="field">
                   <label htmlFor="modal-inv-date">Invoice date</label>
                   <input
