@@ -166,6 +166,7 @@ export default function CreateInvoiceModal({
         voucher_type: voucherType,
         invoice_date: invoiceDate,
         due_date: resolvedDueDate ?? invoiceDate,
+        invoice_number: invoiceNumber.trim() || undefined,
         reference_notes: voucherType === 'sales' ? (referenceNotes.trim() || null) : null,
         tax_inclusive: taxInclusive,
         place_of_supply: voucherType === 'sales' ? (placeOfSupply || null) : null,
