@@ -622,6 +622,7 @@ export type InvoiceCreate = {
   invoice_date?: string;
   due_date?: string;
   supplier_invoice_number?: string | null;
+  invoice_number?: string | null;
   reference_notes?: string | null;
   tax_inclusive?: boolean;
   apply_round_off?: boolean;
