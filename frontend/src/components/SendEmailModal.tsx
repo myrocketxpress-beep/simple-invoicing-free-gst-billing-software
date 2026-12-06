@@ -52,7 +52,23 @@ export default function SendEmailModal({
   const [to, setTo] = useState(defaultTo);
   const [cc, setCc] = useState('');
   const [subject, setSubject] = useState(defaultSubject);
-  const [message, setMessage] = useState('');
+  
+const [message, setMessage] = useState(
+  type === 'invoice'
+    ? `Greetings from MY ROCKET XPRESS!
+
+Please find attached your invoice for the courier services provided by us.
+
+Kindly review the invoice details and let us know if you have any questions or require clarification.
+
+Thank you for choosing MY ROCKET XPRESS. We truly appreciate your trust and continued business with us.
+
+Best Regards,
+MY ROCKET XPRESS
+On Time, Every Time 🚀`
+    : ''
+);
+
   const [sending, setSending] = useState(false);
   // Set only once the API call has succeeded; the dialog then says so instead of vanishing.
   const [sentTo, setSentTo] = useState<string | null>(null);
