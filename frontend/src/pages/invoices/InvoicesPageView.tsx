@@ -82,6 +82,7 @@ export default function InvoicesPage() {
   const [invoiceDiscountType, setInvoiceDiscountType] = useState<'percentage' | 'net'>(initialPrefs.invoiceDiscountType);
   const [invoiceDiscountValue, setInvoiceDiscountValue] = useState('');
   const [supplierInvoiceNumber, setSupplierInvoiceNumber] = useState('');
+  const [invoiceNumber, setInvoiceNumber] = useState('');
   const [referenceNotes, setReferenceNotes] = useState('');
   const [paymentMode, setPaymentMode] = useState('cash');
   const [paymentReference, setPaymentReference] = useState('');
@@ -651,6 +652,7 @@ export default function InvoicesPage() {
     validUntilEditedRef.current = false;
     pendingShippingRef.current = null;
     setSupplierInvoiceNumber('');
+    setInvoiceNumber('');
     setReferenceNotes('');
     setTaxInclusive(prefs.taxInclusive);
     setApplyRoundOff(prefs.applyRoundOff);
@@ -898,6 +900,7 @@ export default function InvoicesPage() {
     setEditingInvoiceId(null);
     setVoucherType(invoice.voucher_type);
     setSupplierInvoiceNumber(invoice.supplier_invoice_number ?? '');
+    setInvoiceNumber(invoice.invoice_number ?? '');
     setReferenceNotes(invoice.voucher_type === 'sales' ? (invoice.reference_notes ?? '') : '');
     setTaxInclusive(invoice.tax_inclusive ?? false);
     setApplyRoundOff(invoice.apply_round_off ?? false);
@@ -1024,6 +1027,7 @@ export default function InvoicesPage() {
         ledger_id: Number(selectedLedgerId),
         voucher_type: voucherType as InvoiceCreate['voucher_type'],
         invoice_date: invoiceDate,
+        invoice_number: invoiceNumber.trim() || undefined,
         due_date: resolvedDueDate ?? invoiceDate,
         supplier_invoice_number: voucherType === 'purchase' ? (supplierInvoiceNumber.trim() || null) : null,
         reference_notes: isSaleLike ? (referenceNotes.trim() || null) : null,
@@ -1338,7 +1342,20 @@ export default function InvoicesPage() {
                   warning={placeOfSupplyWarning}
                 />
               ) : null}
-
+              
+              {!isQuote && voucherType !== 'payment' && voucherType !== 'receipt' ? (
+  <div className="field">
+    <label htmlFor="invoice-number">Invoice Number</label>
+    <input
+      id="invoice-number"
+      className="input"
+      type="text"
+      value={invoiceNumber}
+      onChange={(event) => setInvoiceNumber(event.target.value)}
+      placeholder="Auto-generated if left blank"
+    />
+  </div>
+) : null}
               <div className="field">
                 <label htmlFor="invoice-date">{isQuote ? (voucherType === 'proforma' ? 'Proforma date' : 'Quotation date') : 'Invoice date'}</label>
                 <input
